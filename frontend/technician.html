@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technician Portal - SNE Outage Management</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <h1>Technician Portal</h1>
+      </header>
+
+      <main class="content">
+        <section class="stats">
+          <div class="stat"><div class="number" id="statActive">0</div><div class="label">Active jobs</div></div>
+          <div class="stat"><div class="number" id="statNew">0</div><div class="label">Not started</div></div>
+          <div class="stat"><div class="number" id="statProgress">0</div><div class="label">In progress</div></div>
+          <div class="stat"><div class="number" id="statResolved">0</div><div class="label">Completed</div></div>
+        </section>
+
+        <section class="panel" id="active">
+          <h2>My active assignments</h2>
+          <p class="hint">Outages assigned to you. Click Update to record your progress.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ref</th>
+                  <th>District</th>
+                  <th>Details</th>
+                  <th>Reporter</th>
+                  <th>Status</th>
+                  <th>Assigned</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="activeBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" id="completed">
+          <h2>Completed work</h2>
+          <p class="hint">Outages you have resolved.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ref</th>
+                  <th>District</th>
+                  <th>Details</th>
+                  <th>Status</th>
+                  <th>Assigned</th>
+                </tr>
+              </thead>
+              <tbody id="completedBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">© 2026 SNE Outage Management System. Final year project.</footer>
+    </div>
+  </div>
+
+  <!-- Update pop-up -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <h2>Update repair status</h2>
+      <p class="hint" id="modalInfo"></p>
+
+      <form id="updateForm">
+        <div class="field">
+          <label for="newStatus">New status</label>
+          <select id="newStatus" required>
+            <option value="in_progress">In progress</option>
+            <option value="resolved">Resolved</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="notes">Maintenance notes</label>
+          <textarea id="notes" minlength="5" maxlength="500" required
+            placeholder="What did you find or do? (at least 5 characters)"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn" id="saveBtn">Save update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="js/i18n.js"></script>
+
+  <script src="js/app.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/technician.js"></script>
+</body>
+</html>

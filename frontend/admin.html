@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator - SNE Outage Management</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <h1 id="pageTitle">Overview</h1>
+      </header>
+
+      <main class="content">
+
+        <!-- VIEW 1: Overview -->
+        <div class="view" id="view-overview">
+          <section class="stats">
+            <div class="stat"><div class="number" id="statTotal">0</div><div class="label">Total reports</div></div>
+            <div class="stat"><div class="number" id="statNew">0</div><div class="label">Unassigned</div></div>
+            <div class="stat"><div class="number" id="statActive">0</div><div class="label">Assigned or in progress</div></div>
+            <div class="stat"><div class="number" id="statResolved">0</div><div class="label">Resolved</div></div>
+          </section>
+
+          <section class="charts-grid">
+            <div class="panel">
+              <h2>Outages by status</h2>
+              <div class="chart-box"><canvas id="statusChart"></canvas></div>
+            </div>
+            <div class="panel">
+              <h2>Outages by district</h2>
+              <div class="chart-box"><canvas id="areaChart"></canvas></div>
+            </div>
+            <div class="panel chart-wide">
+              <h2>Outages per month</h2>
+              <div class="chart-box"><canvas id="monthChart"></canvas></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 2: Outage reports -->
+        <section class="panel view" id="view-outages">
+          <h2>Outage reports</h2>
+          <p class="hint">Assign technicians and follow every repair.</p>
+
+          <div class="filters">
+            <select id="statusFilter">
+              <option value="">All statuses</option>
+              <option value="reported">Reported</option>
+              <option value="assigned">Assigned</option>
+              <option value="in_progress">In progress</option>
+              <option value="resolved">Resolved</option>
+            </select>
+            <input type="text" id="searchBox" placeholder="Search by district, address, reporter, technician...">
+            <button type="button" class="btn btn-secondary" id="exportBtn">Export CSV</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ref</th>
+                  <th>District</th>
+                  <th>Details</th>
+                  <th>Reporter</th>
+                  <th>Technician</th>
+                  <th>Status</th>
+                  <th>Reported</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="outagesBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 3: User management -->
+        <section class="panel view" id="view-users">
+          <h2>User management</h2>
+          <p class="hint">Change roles of existing users.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Role</th>
+                </tr>
+              </thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 4: Create an account -->
+        <section class="panel view" id="view-newUser">
+          <h2>Create an account</h2>
+          <p class="hint">Use this to add technicians and other administrators.</p>
+
+          <form id="userForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="uName">Full name</label>
+                <input type="text" id="uName" required>
+              </div>
+              <div class="field">
+                <label for="uEmail">Email</label>
+                <input type="email" id="uEmail" required>
+              </div>
+              <div class="field">
+                <label for="uPhone">Phone (optional)</label>
+                <input type="text" id="uPhone">
+              </div>
+              <div class="field">
+                <label for="uPassword">Password (at least 6 characters)</label>
+                <input type="password" id="uPassword" minlength="6" required>
+              </div>
+              <div class="field">
+                <label for="uRole">Role</label>
+                <select id="uRole" required>
+                  <option value="technician">Technician</option>
+                  <option value="admin">Administrator</option>
+                  <option value="citizen">Citizen</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn" id="userBtn">Create account</button>
+          </form>
+        </section>
+
+      </main>
+
+      <footer class="footer">© 2026 SNE Outage Management System. Final year project.</footer>
+    </div>
+  </div>
+
+  <!-- Assign pop-up -->
+  <div class="modal-overlay" id="assignModal">
+    <div class="modal">
+      <h2>Assign a technician</h2>
+      <p class="hint" id="assignInfo"></p>
+
+      <form id="assignForm">
+        <div class="field">
+          <label for="techSelect">Technician</label>
+          <select id="techSelect" required></select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="assignCancel">Cancel</button>
+          <button type="submit" class="btn" id="assignBtn">Assign</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- History pop-up -->
+  <div class="modal-overlay" id="historyModal">
+    <div class="modal wide">
+      <h2>Maintenance history</h2>
+      <p class="hint" id="historyInfo"></p>
+      <div id="historyList"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="historyClose">Close</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/i18n.js"></script>
+
+  <script src="js/app.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/chart.umd.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
